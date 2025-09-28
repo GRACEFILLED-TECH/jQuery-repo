@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jQuery Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div class="todo-container">
+      <h2>Todo App</h2>
+      <form id="todo-form">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Enter a task..."
+          required
+        />
+        <button type="submit" id="add-btn">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        
+        // for form submission
+        $("#todo-form").on("submit", function (e) {
+          e.preventDefault();
+
+          let task = $("#todo-input").val().trim();
+          if (task === "") return;
+
+          let li = $("<li></li>");
+          let span = $("<span></span>").text(task);
+
+          
+          span.on("click", function () {
+            li.toggleClass("completed");
+          });
+
+        //   for me to be able to delete
+          let deleteBtn = $("<button></button>")
+            .text("X")
+            .addClass("delete-btn")
+            .on("click", function () {
+              li.remove();
+            });
+
+          li.append(span, deleteBtn);
+          $("#todo-list").append(li);
+
+          $("#todo-input").val("");
+        });
+      });
+    </script>
+  </body>
+</html>
